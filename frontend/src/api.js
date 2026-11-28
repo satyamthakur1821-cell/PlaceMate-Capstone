@@ -1,10 +1,12 @@
+const API_BASE = import.meta.env.VITE_API_URL || '';
+
 let refreshPromise = null;
 
 async function refreshAccessToken() {
   const refreshToken = localStorage.getItem('refreshToken');
   if (!refreshToken) return false;
   if (!refreshPromise) {
-    refreshPromise = fetch('/api/auth/refresh', {
+    refreshPromise = fetch(`${API_BASE}/api/auth/refresh`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ refreshToken }),
@@ -36,7 +38,7 @@ export async function api(path, { method = 'GET', body, auth = true } = {}) {
       const token = localStorage.getItem('accessToken');
       if (token) headers.Authorization = `Bearer ${token}`;
     }
-    const response = await fetch(`/api${path}`, {
+    const response = await fetch(`${API_BASE}/api${path}`, {
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
